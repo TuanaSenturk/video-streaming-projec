@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sinyal Odası — Video Akışı &amp; Analiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div class="brand-text">
+        <span class="brand-title">SİNYAL ODASI</span>
+        <span class="brand-sub">WebRTC · AWS Rekognition · Kinesis Video · PostgreSQL</span>
+      </div>
+    </div>
+    <div class="health" id="health">
+      <span class="health-dot"></span>
+      <span id="healthText">Servis kontrol ediliyor…</span>
+    </div>
+  </header>
+
+  <main class="grid">
+    <!-- SOL: Görüntü ve kontroller -->
+    <section class="panel viewport-panel">
+      <div class="panel-head">
+        <span class="eyebrow">CANLI GİRİŞ</span>
+        <div class="tally" id="tally" data-live="false">
+          <span class="tally-light"></span>
+          <span class="tally-label" id="tallyLabel">YAYIN KAPALI</span>
+        </div>
+      </div>
+
+      <div class="stage">
+        <video id="video" autoplay playsinline muted></video>
+        <div class="stage-overlay" id="overlay">
+          <p>Kamera bekleniyor</p>
+          <span>Yayını başlatınca webcam görüntünüz burada akar</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <input
+          id="sessionName"
+          class="name-input"
+          type="text"
+          placeholder="Oturum adı (örn. Masa Üstü Kamera)"
+          value="Masaüstü Demo"
+        />
+        <button id="startBtn" class="btn btn-primary">Yayını başlat</button>
+        <button id="stopBtn" class="btn btn-ghost" disabled>Durdur</button>
+      </div>
+    </section>
+
+    <!-- SAĞ: Canlı tespit akışı -->
+    <section class="panel feed-panel">
+      <div class="panel-head">
+        <span class="eyebrow">ANLIK TESPİTLER</span>
+        <span class="frame-counter" id="frameCounter">kare 0</span>
+      </div>
+      <ul class="feed" id="feed">
+        <li class="feed-empty" id="feedEmpty">Henüz analiz yok. Yayın başlayınca Rekognition etiketleri buraya düşer.</li>
+      </ul>
+    </section>
+
+    <!-- ALT: Oturum özeti -->
+    <section class="panel summary-panel">
+      <div class="panel-head">
+        <span class="eyebrow">OTURUM ÖZETİ</span>
+        <div class="stats">
+          <span class="stat"><b id="statFrames">0</b> kare</span>
+          <span class="stat"><b id="statLabels">0</b> etiket</span>
+          <span class="stat mono" id="statSession">oturum —</span>
+        </div>
+      </div>
+      <div class="bars" id="bars">
+        <p class="bars-empty">En sık görülen nesneler güven skorlarıyla burada listelenir.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    PostgreSQL'e yazılan her tespit <code>/api/detections</code> ve
+    <code>/docs</code> üzerinden sorgulanabilir.
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

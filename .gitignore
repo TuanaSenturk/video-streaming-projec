@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Ortam
+.env
+
+# Veritabanı / test
+*.db
+*.sqlite3
+
+# IDE
+.vscode/
+.idea/

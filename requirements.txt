@@ -1,0 +1,20 @@
+# --- Web çerçevesi ---
+fastapi>=0.115
+uvicorn[standard]>=0.34
+
+# --- WebRTC (seçilen video akışı teknolojisi) ---
+# av'yi sabitlemiyoruz: aiortc kendi uyumlu av sürümünü otomatik çeker.
+# Böylece sürüm çakışması olmaz ve pip platformunuza uygun hazır wheel'i seçer.
+aiortc>=1.9
+Pillow>=10
+
+# --- AWS (Rekognition + Kinesis Video Streams) ---
+boto3>=1.35
+
+# --- Veritabanı (PostgreSQL) ---
+SQLAlchemy>=2.0
+psycopg[binary]>=3.2
+
+# --- Ayarlar ---
+pydantic>=2.9
+pydantic-settings>=2.5
